@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/other.css" />
+    <link rel="shortcut icon" href="/img/fav.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <title>FrisKo</title>
+</head>
+
+<body>
+    <nav>
+        <div class="nav__header">
+            <div class="nav__logo">
+                <a href="/" class="logo">Fris<span>Ko</span></a>
+            </div>
+            <div class="nav__menu__btn" id="menu-btn">
+                <i class="ri-menu-3-line"></i>
+            </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+            <li><a href="/purchase.html">Заказ продукции</a></li>
+            <li class="exit"><a href="/index.html">Выход</a></li>
+        </ul>
+    </nav>
+    <header id="home" class="home">
+        <div class="header__content" id="header__content">
+            <h1>Ваш <span>личный профиль</span></h1>
+            <p class="section__description">
+                Управляйте своими данными, адресами доставки и просматривайте историю заказов.
+            </p>
+        </div>
+    </header>
+    <section class="section__container profile__container" id="profile">
+        <h2 class="section__header ">Ваш профиль</h2>
+        <div class="profile__content">
+            <div class="tab__container">
+                <div class="tab__buttons">
+                    <button class="tab__button active" data-tab="info">Личная информация</button>
+                    <button class="tab__button" data-tab="addresses">Адреса доставки</button>
+                    <button class="tab__button" data-tab="history">История заказов</button>
+                </div>
+                <div class="tab__content active" id="info">
+                    <form id="profile-form">
+                        <div class="user-info">
+                            <div class="FIO">
+                                <label for="first-name">Имя:</label>
+                                <input type="text" id="first-name" value="Иван" required>
+                                <label for="last-name">Фамилия:</label>
+                                <input type="text" id="last-name" value="Иванов" required>
+                                <label for="middle-name">Отчество:</label>
+                                <input type="text" id="middle-name" value="Иванович">
+                            </div>
+                            <div class="other-info">
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" value="ivan@example.com" required>
+                                <label for="phone">Телефон:</label>
+                                <input type="tel" id="phone" value="+375291234567" required>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary" id="save-profile">Сохранить изменения</button>
+                    </form>
+                </div>
+                <div class="tab__content" id="addresses">
+                    <form id="address-form">
+                        <label for="new-address">Новый адрес:</label>
+                        <input type="text" id="new-address" placeholder="Введите новый адрес" required>
+                        <button type="button" class="btn btn-primary" id="add-address">Добавить адрес</button>
+                    </form>
+                    <div id="address-list">
+                        <div class="address-item">
+                            <p>ул. Ленина, 10, Минск, Беларусь</p>
+                            <div class="buttons">
+                                <button class="remove-address" data-index="0"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab__content" id="history">
+                    <div id="order-history">
+                        <div class="order-item">
+                            <p>Заказ #001 - 15.10.2025 - 14,30 BYN</p>
+                            <p>Статус: Доставлен</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="0">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="0">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="0">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <p>Заказ #002 - 10.10.2025 - 9,80 BYN</p>
+                            <p>Статус: В обработке</p>
+                            <div class="buttons">
+                                <button class="repeat-order" data-index="1">
+                                    <i class="fas fa-redo-alt"></i>
+                                </button>
+                                <button class="edit-order" data-index="1">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="remove-order" data-index="1">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="section__container footer__container">
+            <div class="footer__col">
+                <a href="/" class="logo">Fris<span>Ko</span></a>
+            </div>
+            <div class="footer__col">
+                <ul class="footer__links">
+                    <li><a href="/purchase.html">Заказ продукции</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <ul class="socials">
+                    <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+                    <li><a href="#"><i class="ri-telegram-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-phone-fill"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bar">
+            © 2025 ОАО «FrisKo». Все права защищены.
+        </div>
+    </footer>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script>
+        const saveProfileBtn = document.getElementById('save-profile');
+        const addAddressBtn = document.getElementById('add-address');
+        const addressList = document.getElementById('address-list');
+        const tabButtons = document.querySelectorAll('.tab__button');
+        const tabContents = document.querySelectorAll('.tab__content');
+        let addresses = [{
+            address: 'ул. Ленина, 10, Минск, Беларусь'
+        }, {
+            address: 'ул. Советская, 25, Минск, Беларусь'
+        }];
+
+        saveProfileBtn.addEventListener('click', () => {
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const middleName = document.getElementById('middle-name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            alert(`Профиль обновлен:\nИмя: ${firstName}\nФамилия: ${lastName}\nОтчество: ${middleName || 'Не указано'}\nEmail: ${email}\nТелефон: ${phone}`);
+        });
+
+        function updateAddressList() {
+            addressList.innerHTML = '';
+            addresses.forEach((item, index) => {
+                const addressElement = document.createElement('div');
+                addressElement.className = 'address-item';
+                addressElement.style.display = 'flex';
+                addressElement.style.justifyContent = 'space-between';
+                addressElement.style.alignItems = 'center';
+                addressElement.innerHTML = `
+                    <p>${item.address}</p>
+                    <div class=buttons>
+                    <button class="remove-address" data-index="${index}"><i class="fas fa-times"></i></button>
+                    </div>
+                `;
+                addressList.appendChild(addressElement);
+            });
+            document.querySelectorAll('.remove-address').forEach(button => {
+                button.addEventListener('click', () => {
+                    const index = button.dataset.index;
+                    addresses.splice(index, 1);
+                    updateAddressList();
+                });
+            });
+        }
+
+        addAddressBtn.addEventListener('click', () => {
+            const newAddress = document.getElementById('new-address').value;
+            if (newAddress) {
+                addresses.push({
+                    address: newAddress
+                });
+                updateAddressList();
+                document.getElementById('new-address').value = '';
+            }
+        });
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                button.classList.add('active');
+                document.getElementById(button.dataset.tab).classList.add('active');
+            });
+        });
+
+        updateAddressList();
+    </script>
+    <script src="/js/index.js"></script>
+</body>
+
+</html>

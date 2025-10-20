@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/other.css" />
+    <link rel="shortcut icon" href="/img/fav.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <title>FrisKo</title>
+</head>
+
+<body>
+    <nav>
+        <div class="nav__header">
+            <div class="nav__logo">
+                <a href="/" class="logo">Fris<span>Ko</span></a>
+            </div>
+            <div class="nav__menu__btn" id="menu-btn">
+                <i class="ri-menu-3-line"></i>
+            </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+            <li><a href="/purchase.html">Заказ продукции</a></li>
+            <li class="exit"><a href="/index.html">Выход</a></li>
+        </ul>
+    </nav>
+    <header id="home" class="home">
+        <div class="header__content" id="header__content">
+            <h1>Админ-панель <span>FrisKo</span></h1>
+            <p class="section__quantity">
+                Управляйте пользователями, продуктами и заказами.
+            </p>
+        </div>
+    </header>
+    <section class="section__container profile__container" id="admin">
+        <h2 class="section__header">Admin-панель</h2>
+        <div class="profile__content">
+            <div class="tab__container">
+                <div class="tab__buttons">
+                    <button class="tab__button active" data-tab="users">Пользователи</button>
+                    <button class="tab__button" data-tab="products">Продукты</button>
+                    <button class="tab__button" data-tab="orders">Заказы</button>
+                </div>
+                <div class="tab__content active" id="users">
+                    <div class="user-selection">
+                        <label for="user-select">Выберите пользователя:</label>
+                        <select id="user-select">
+                            <option value="">-- Выберите пользователя --</option>
+                        </select>
+                    </div>
+                    <div id="user-details" style="display: none;">
+                        <form id="user-form">
+                            <div class="user-info">
+                                <h3>Данные пользователя</h3>
+                                <div class="FIO">
+                                    <label for="user-first-name">Имя:</label>
+                                    <input type="text" id="user-first-name" required>
+                                    <label for="user-last-name">Фамилия:</label>
+                                    <input type="text" id="user-last-name" required>
+                                    <label for="user-middle-name">Отчество:</label>
+                                    <input type="text" id="user-middle-name">
+                                </div>
+                                <div class="other-info">
+                                    <label for="user-email">Email:</label>
+                                    <input type="email" id="user-email" required>
+                                    <label for="user-phone">Телефон:</label>
+                                    <input type="tel" id="user-phone" required>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="save-user">Сохранить изменения</button>
+                        </form>
+                        <div class="address-section">
+                            <h3>Адреса доставки</h3>
+                            <form id="user-address-form">
+                                <input type="text" id="new-user-address" placeholder="Введите новый адрес" required>
+                                <button type="button" class="btn btn-primary" id="add-user-address">Добавить адрес</button>
+                            </form>
+                            <div id="user-address-list"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab__content" id="products">
+                    <h3>Добавление продукта</h3>
+                    <form id="product-form">
+                        <label for="product-name">Название продукта:</label>
+                        <input type="text" id="product-name" placeholder="Введите название продукта" required>
+                        <label for="product-price">Цена (BYN):</label>
+                        <input type="number" id="product-price" step="0.01" placeholder="Введите цену" required>
+                        <label for="product-quantity">Количество:</label>
+                        <input type="number" id="product-quantity" placeholder="Введите количество" required>
+                        <label for="product-image">Изображение продукта:</label>
+                        <input type="text" id="product-image" placeholder="Введите имя изображения" required>
+                        <button type="button" class="btn btn-primary" id="add-product">Добавить продукт</button>
+                    </form>
+                    <div id="product-list">
+                        <!-- Products will be dynamically added here -->
+                    </div>
+                </div>
+                <div class="tab__content" id="orders">
+                    <div class="order-filter">
+                        <div class="filters">
+                            <div>
+                                <label for="order-status-filter">Фильтр по статусу:</label>
+                                <select id="order-status-filter">
+                                    <option value="all">Все</option>
+                                    <option value="delivered">Доставлен</option>
+                                    <option value="processing">В обработке</option>
+                                    <option value="cancelled">Отменен</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="order-id-search">Поиск по номеру заказа:</label>
+                                <input type="number" id="order-id-search" placeholder="Введите номер заказа">
+                            </div>
+                            <div>
+                                <label for="user-search">Поиск по пользователю:</label>
+                                <select id="user-search">
+                                    <option value="all">Все пользователи</option>
+                                </select>
+                            </div>
+                            <div class="date">
+                                <div>
+                                    <label for="date-from">Дата с:</label>
+                                    <input type="date" id="date-from">
+                                </div>
+                                <div>
+                                    <label for="date-to">Дата по:</label>
+                                    <input type="date" id="date-to">
+                                </div>
+                            </div>
+                            <div>
+                                <button type="button" class="btn btn-primary" id="apply-filters">Применить фильтры</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="order-list">
+                        <!-- Orders will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="section__container footer__container">
+            <div class="footer__col">
+                <a href="/" class="logo">Fris<span>Ko</span></a>
+            </div>
+            <div class="footer__col">
+                <ul class="footer__links">
+                    <li><a href="/purchase.html">Заказ продукции</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <ul class="socials">
+                    <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+                    <li><a href="#"><i class="ri-telegram-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-phone-fill"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bar">
+            © 2025 ОАО «FrisKo». Все права защищены.
+        </div>
+    </footer>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script>
+        // Mock data for users, products, and orders
+        let users = [{
+            id: 1,
+            firstName: "Иван",
+            lastName: "Иванов",
+            middleName: "Иванович",
+            email: "ivan@example.com",
+            phone: "+375291234567",
+            addresses: ["ул. Ленина, 10, Минск, Беларусь", "ул. Советская, 25, Минск, Беларусь"]
+        }, {
+            id: 2,
+            firstName: "Анна",
+            lastName: "Петрова",
+            middleName: "",
+            email: "anna@example.com",
+            phone: "+375297654321",
+            addresses: ["ул. Победы, 5, Минск, Беларусь"]
+        }];
+        let products = [{
+            id: 1,
+            name: "Продукт 1",
+            price: 10.50,
+            quantity: "53",
+            image: "product1.jpg"
+        }, {
+            id: 2,
+            name: "Продукт 2",
+            price: 15.75,
+            quantity: "53",
+            image: "product2.jpg"
+        }];
+        let orders = [{
+            id: 1,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "delivered"
+        }, {
+            id: 2,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "delivered"
+        }, {
+            id: 3,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "delivered"
+        }, {
+            id: 4,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "delivered"
+        }, {
+            id: 4,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "delivered"
+        }, {
+            id: 4,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "delivered"
+        }, {
+            id: 4,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "delivered"
+        }, , {
+            id: 4,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "delivered"
+        }, {
+            id: 4,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "delivered"
+        }, {
+            id: 5,
+            userId: 2,
+            date: "2025-10-10",
+            total: 9.80,
+            status: "processing"
+        }];
+
+        // Tab switching
+        const tabButtons = document.querySelectorAll('.tab__button');
+        const tabContents = document.querySelectorAll('.tab__content');
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                button.classList.add('active');
+                document.getElementById(button.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Users tab functionality
+        const userSelect = document.getElementById('user-select');
+        const userDetails = document.getElementById('user-details');
+        const userForm = document.getElementById('user-form');
+        const saveUserBtn = document.getElementById('save-user');
+        const addUserAddressBtn = document.getElementById('add-user-address');
+        const userAddressList = document.getElementById('user-address-list');
+
+        function populateUsers() {
+            userSelect.innerHTML = '<option value="">-- Выберите пользователя --</option>';
+            users.forEach(user => {
+                const option = document.createElement('option');
+                option.value = user.id;
+                option.textContent = `${user.firstName} ${user.lastName}`;
+                userSelect.appendChild(option);
+            });
+            // Populate user search dropdown in orders tab
+            const userSearch = document.getElementById('user-search');
+            userSearch.innerHTML = '<option value="all">Все пользователи</option>';
+            users.forEach(user => {
+                const option = document.createElement('option');
+                option.value = user.id;
+                option.textContent = `${user.firstName} ${user.lastName}`;
+                userSearch.appendChild(option);
+            });
+        }
+
+        function updateUserDetails(userId) {
+            const user = users.find(u => u.id == userId);
+            if (user) {
+                userDetails.style.display = 'block';
+                document.getElementById('user-first-name').value = user.firstName;
+                document.getElementById('user-last-name').value = user.lastName;
+                document.getElementById('user-middle-name').value = user.middleName;
+                document.getElementById('user-email').value = user.email;
+                document.getElementById('user-phone').value = user.phone;
+                updateUserAddressList(user);
+            } else {
+                userDetails.style.display = 'none';
+            }
+        }
+
+        function updateUserAddressList(user) {
+            userAddressList.innerHTML = '';
+            user.addresses.forEach((address, index) => {
+                const addressElement = document.createElement('div');
+                addressElement.className = 'address-item';
+                addressElement.style.display = 'flex';
+                addressElement.style.justifyContent = 'space-between';
+                addressElement.style.alignItems = 'center';
+                addressElement.innerHTML = `
+                    <p>${address}</p>
+                    <div class="buttons">
+                    <button class="remove-address" data-index="${index}"><i class="fas fa-times"></i></button></div>
+                `;
+                userAddressList.appendChild(addressElement);
+            });
+            document.querySelectorAll('.remove-address').forEach(button => {
+                button.addEventListener('click', () => {
+                    const index = button.dataset.index;
+                    user.addresses.splice(index, 1);
+                    updateUserAddressList(user);
+                });
+            });
+        }
+
+        userSelect.addEventListener('change', () => {
+            updateUserDetails(userSelect.value);
+        });
+
+        saveUserBtn.addEventListener('click', () => {
+            const userId = userSelect.value;
+            const user = users.find(u => u.id == userId);
+            if (user) {
+                user.firstName = document.getElementById('user-first-name').value;
+                user.lastName = document.getElementById('user-last-name').value;
+                user.middleName = document.getElementById('user-middle-name').value;
+                user.email = document.getElementById('user-email').value;
+                user.phone = document.getElementById('user-phone').value;
+                alert(`Данные пользователя ${user.firstName} ${user.lastName} обновлены`);
+                populateUsers();
+                userSelect.value = userId;
+            }
+        });
+
+        addUserAddressBtn.addEventListener('click', () => {
+            const userId = userSelect.value;
+            const user = users.find(u => u.id == userId);
+            const newAddress = document.getElementById('new-user-address').value;
+            if (user && newAddress) {
+                user.addresses.push(newAddress);
+                updateUserAddressList(user);
+                document.getElementById('new-user-address').value = '';
+            }
+        });
+
+        // Products tab functionality
+        const productForm = document.getElementById('product-form');
+        const addProductBtn = document.getElementById('add-product');
+        const productList = document.getElementById('product-list');
+
+        function updateProductList() {
+            productList.innerHTML = '';
+            products.forEach((product, index) => {
+                const productElement = document.createElement('div');
+                productElement.className = 'product-item';
+                productElement.style.display = 'flex';
+                productElement.style.justifyContent = 'space-between';
+                productElement.style.alignItems = 'center';
+                productElement.innerHTML = `
+                    <div>
+                        <p><strong>${product.name}</strong> - ${product.price} BYN</p>
+                        <p>Количество: ${product.quantity}</p>
+                        <p>Изображение: ${product.image}</p>
+                    </div>
+                    <div class="buttons">
+                        <button class="edit-product" data-index="${index}"><i class="fas fa-edit"></i></button>
+                        <button class="remove-product" data-index="${index}"><i class="fas fa-times"></i></button>
+                    </div>
+                `;
+                productList.appendChild(productElement);
+            });
+            document.querySelectorAll('.remove-product').forEach(button => {
+                button.addEventListener('click', () => {
+                    const index = button.dataset.index;
+                    products.splice(index, 1);
+                    updateProductList();
+                });
+            });
+            document.querySelectorAll('.edit-product').forEach(button => {
+                button.addEventListener('click', () => {
+                    const index = button.dataset.index;
+                    const product = products[index];
+                    document.getElementById('product-name').value = product.name;
+                    document.getElementById('product-price').value = product.price;
+                    document.getElementById('product-quantity').value = product.quantity;
+                    document.getElementById('product-image').value = product.image;
+                    products.splice(index, 1);
+                    updateProductList();
+                });
+            });
+        }
+
+        addProductBtn.addEventListener('click', () => {
+            const name = document.getElementById('product-name').value;
+            const price = parseFloat(document.getElementById('product-price').value);
+            const quantity = parseInt(document.getElementById('product-quantity').value);
+            const image = document.getElementById('product-image').value;
+            if (name && price && quantity && image) {
+                products.push({
+                    id: products.length + 1,
+                    name,
+                    price,
+                    quantity,
+                    image
+                });
+                updateProductList();
+                productForm.reset();
+            }
+        });
+
+        // Orders tab functionality
+        const orderStatusFilter = document.getElementById('order-status-filter');
+        const orderIdSearch = document.getElementById('order-id-search');
+        const userSearch = document.getElementById('user-search');
+        const dateFrom = document.getElementById('date-from');
+        const dateTo = document.getElementById('date-to');
+        const applyFiltersBtn = document.getElementById('apply-filters');
+        const orderList = document.getElementById('order-list');
+
+        function updateOrderList() {
+            const status = orderStatusFilter.value;
+            const orderId = orderIdSearch.value;
+            const userId = userSearch.value;
+            const fromDate = dateFrom.value;
+            const toDate = dateTo.value;
+
+            let filteredOrders = orders;
+
+            // Filter by status
+            if (status !== 'all') {
+                filteredOrders = filteredOrders.filter(order => order.status === status);
+            }
+
+            // Filter by order ID
+            if (orderId) {
+                filteredOrders = filteredOrders.filter(order => order.id == orderId);
+            }
+
+            // Filter by user
+            if (userId !== 'all') {
+                filteredOrders = filteredOrders.filter(order => order.userId == userId);
+            }
+
+            // Filter by date range
+            if (fromDate || toDate) {
+                filteredOrders = filteredOrders.filter(order => {
+                    const orderDate = new Date(order.date);
+                    const from = fromDate ? new Date(fromDate) : new Date(0);
+                    const to = toDate ? new Date(toDate) : new Date();
+                    return orderDate >= from && orderDate <= to;
+                });
+            }
+
+            orderList.innerHTML = '';
+            filteredOrders.forEach((order, index) => {
+                        const user = users.find(u => u.id === order.userId);
+                        const orderElement = document.createElement('div');
+                        orderElement.className = 'order-item';
+                        orderElement.innerHTML = `
+                    <p>Заказ #${order.id} - ${order.date} - ${order.total} BYN</p>
+                    <p>Пользователь: ${user ? `${user.firstName} ${user.lastName}` : 'Неизвестно'}</p>
+                    <p>Статус: ${order.status === 'delivered' ? 'Доставлен' : order.status === 'processing' ? 'В обработке' : 'Отменен'}</p>
+                    <div class="buttons">
+                        <button class="repeat-order" data-index="${index}"><i class="fas fa-redo-alt"></i></button>
+                        <button class="edit-order" data-index="${index}"><i class="fas fa-edit"></i></button>
+                        <button class="remove-order" data-index="${index}"><i class="fas fa-times"></i></button>
+                    </div>
+                `;
+                orderList.appendChild(orderElement);
+            });
+
+            document.querySelectorAll('.remove-order').forEach(button => {
+                button.addEventListener('click', () => {
+                    const index = button.dataset.index;
+                    orders.splice(filteredOrders[index].id - 1, 1);
+                    updateOrderList();
+                });
+            });
+
+            document.querySelectorAll('.repeat-order').forEach(button => {
+                button.addEventListener('click', () => {
+                    const index = button.dataset.index;
+                    const order = filteredOrders[index];
+                    orders.push({ ...order, id: orders.length + 1, status: 'processing' });
+                    updateOrderList();
+                });
+            });
+
+            document.querySelectorAll('.edit-order').forEach(button => {
+                button.addEventListener('click', () => {
+                    const index = button.dataset.index;
+                    const order = filteredOrders[index];
+                    const newStatus = prompt('Введите новый статус (delivered, processing, cancelled):', order.status);
+                    if (newStatus && ['delivered', 'processing', 'cancelled'].includes(newStatus)) {
+                        order.status = newStatus;
+                        updateOrderList();
+                    }
+                });
+            });
+        }
+
+        applyFiltersBtn.addEventListener('click', () => {
+            updateOrderList();
+        });
+
+        // Initialize
+        populateUsers();
+        updateProductList();
+        updateOrderList();
+    </script>
+    <script src="/js/index.js"></script>
+</body>
+
+</html>

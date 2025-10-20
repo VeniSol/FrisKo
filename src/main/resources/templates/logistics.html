@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/other.css" />
+    <link rel="shortcut icon" href="/img/fav.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    <title>FrisKo Logistics Panel</title>
+</head>
+
+<body>
+    <nav>
+        <div class="nav__header">
+            <div class="nav__logo">
+                <a href="/" class="logo">Fris<span>Ko</span></a>
+            </div>
+            <div class="nav__menu__btn" id="menu-btn">
+                <i class="ri-menu-3-line"></i>
+            </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+            <li class="exit"><a href="/index.html">Выход</a></li>
+        </ul>
+    </nav>
+    <header id="home" class="home">
+        <div class="header__content" id="header__content__logistics">
+            <h1>Логистическая панель <span>FrisKo</span></h1>
+            <p class="section__quantity">
+                Распределяйте заказы между доставщиками.
+            </p>
+        </div>
+    </header>
+    <section class="section__container profile__container" id="logistics">
+        <h2 class="section__header">Панель логиста</h2>
+        <div class="profile__content">
+            <div class="tab__container">
+                <div class="tab__buttons">
+                    <button class="tab__button active" data-tab="processing">В обработке</button>
+                    <button class="tab__button" data-tab="assigned">Назначенные</button>
+                    <button class="tab__button" data-tab="delivered">Доставленные</button>
+                    <button class="tab__button" data-tab="cancelled">Отмененные</button>
+                </div>
+                <div class="tab__content active" id="processing">
+                    <div id="processing-list">
+                        <!-- Orders in processing will be dynamically added here -->
+                    </div>
+                </div>
+                <div class="tab__content" id="assigned">
+                    <div id="assigned-list">
+                        <!-- Assigned orders will be dynamically added here -->
+                    </div>
+                </div>
+                <div class="tab__content" id="delivered">
+                    <div id="delivered-list">
+                        <!-- Delivered orders will be dynamically added here -->
+                    </div>
+                </div>
+                <div class="tab__content" id="cancelled">
+                    <div id="cancelled-list">
+                        <!-- Cancelled orders will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="section__container footer__container">
+            <div class="footer__col">
+                <a href="/" class="logo">Fris<span>Ko</span></a>
+            </div>
+            <div class="footer__col">
+                <ul class="footer__links">
+                </ul>
+            </div>
+            <div class="footer__col">
+                <ul class="socials">
+                    <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+                    <li><a href="#"><i class="ri-telegram-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-phone-fill"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bar">
+            © 2025 ОАО «FrisKo». Все права защищены.
+        </div>
+    </footer>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script>
+        // Mock data for users, delivery persons, and orders
+        let users = [{
+            id: 1,
+            firstName: "Иван",
+            lastName: "Иванов",
+            middleName: "Иванович",
+            email: "ivan@example.com",
+            phone: "+375291234567",
+            addresses: ["ул. Ленина, 10, Минск, Беларусь", "ул. Советская, 25, Минск, Беларусь"]
+        }, {
+            id: 2,
+            firstName: "Анна",
+            lastName: "Петрова",
+            middleName: "",
+            email: "anna@example.com",
+            phone: "+375297654321",
+            addresses: ["ул. Победы, 5, Минск, Беларусь"]
+        }];
+        let deliveryPersons = [{
+            id: 1,
+            name: "Алексей Сидоров"
+        }, {
+            id: 2,
+            name: "Мария Иванова"
+        }];
+        let orders = [{
+            id: 1,
+            userId: 1,
+            date: "2025-10-15",
+            total: 14.30,
+            status: "processing",
+            deliveryPersonId: null
+        }, {
+            id: 2,
+            userId: 2,
+            date: "2025-10-10",
+            total: 9.80,
+            status: "assigned",
+            deliveryPersonId: 1
+        }, {
+            id: 3,
+            userId: 1,
+            date: "2025-10-16",
+            total: 20.00,
+            status: "delivered",
+            deliveryPersonId: 1
+        }, {
+            id: 4,
+            userId: 2,
+            date: "2025-10-12",
+            total: 15.00,
+            status: "cancelled",
+            deliveryPersonId: null
+        }, {
+            id: 5,
+            userId: 1,
+            date: "2025-10-17",
+            total: 12.50,
+            status: "processing",
+            deliveryPersonId: null
+        }];
+
+        // Tab switching
+        const tabButtons = document.querySelectorAll('.tab__button');
+        const tabContents = document.querySelectorAll('.tab__content');
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                button.classList.add('active');
+                document.getElementById(button.dataset.tab).classList.add('active');
+                updateOrdersByStatus();
+            });
+        });
+
+        // Function to update orders in each tab
+        function updateOrdersByStatus() {
+            // Processing tab
+            const processingList = document.getElementById('processing-list');
+            processingList.innerHTML = '';
+            const processingOrders = orders.filter(order => order.status === 'processing');
+            processingOrders.forEach(order => {
+                        const user = users.find(u => u.id === order.userId);
+                        const orderElement = document.createElement('div');
+                        orderElement.className = 'order-item';
+                        orderElement.style.display = 'flex';
+                        orderElement.style.justifyContent = 'space-between';
+                        orderElement.style.alignItems = 'center';
+                        orderElement.innerHTML = `
+                    <div>
+                        <p>Заказ #${order.id} - ${order.date} - ${order.total} BYN</p>
+                        <p>Пользователь: ${user ? `${user.firstName} ${user.lastName}` : 'Неизвестно'}</p>
+                    </div>
+                    <div>
+                        <select class="delivery-select" data-order-id="${order.id}">
+                            <option value="">-- Выберите доставщика --</option>
+                            ${deliveryPersons.map(dp => `<option value="${dp.id}">${dp.name}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+                processingList.appendChild(orderElement);
+            });
+
+            // Add event listeners for assign buttons
+            document.querySelectorAll('.assign-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const orderId = btn.dataset.orderId;
+                    const select = document.querySelector(`.delivery-select[data-order-id="${orderId}"]`);
+                    const dpId = select.value;
+                    if (dpId) {
+                        const order = orders.find(o => o.id == orderId);
+                        order.deliveryPersonId = parseInt(dpId);
+                        order.status = 'assigned';
+                        updateOrdersByStatus();
+                    } else {
+                        alert('Выберите доставщика!');
+                    }
+                });
+            });
+
+            // Assigned tab
+            const assignedList = document.getElementById('assigned-list');
+            assignedList.innerHTML = '';
+            const assignedOrders = orders.filter(order => order.status === 'assigned');
+            assignedOrders.forEach(order => {
+                const user = users.find(u => u.id === order.userId);
+                const dp = deliveryPersons.find(d => d.id === order.deliveryPersonId);
+                const orderElement = document.createElement('div');
+                orderElement.className = 'order-item';
+                orderElement.style.display = 'flex';
+                orderElement.style.justifyContent = 'space-between';
+                orderElement.style.alignItems = 'center';
+                orderElement.innerHTML = `
+                    <div>
+                        <p>Заказ #${order.id} - ${order.date} - ${order.total} BYN</p>
+                        <p>Пользователь: ${user ? `${user.firstName} ${user.lastName}` : 'Неизвестно'}</p>
+                        <p>Доставщик: ${dp ? dp.name : 'Не назначен'}</p>
+                    </div>
+                    <div class="buttons">
+                        <button class="cancel-assign" data-order-id="${order.id}"><i class="fas fa-times"></i> Отменить назначение</button>
+                    </div>
+                `;
+                assignedList.appendChild(orderElement);
+            });
+
+            // Add event listeners for cancel assign
+            document.querySelectorAll('.cancel-assign').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const orderId = btn.dataset.orderId;
+                    const order = orders.find(o => o.id == orderId);
+                    order.deliveryPersonId = null;
+                    order.status = 'processing';
+                    updateOrdersByStatus();
+                });
+            });
+
+            // Delivered tab
+            const deliveredList = document.getElementById('delivered-list');
+            deliveredList.innerHTML = '';
+            const deliveredOrders = orders.filter(order => order.status === 'delivered');
+            deliveredOrders.forEach(order => {
+                const user = users.find(u => u.id === order.userId);
+                const dp = deliveryPersons.find(d => d.id === order.deliveryPersonId);
+                const orderElement = document.createElement('div');
+                orderElement.className = 'order-item';
+                orderElement.innerHTML = `
+                    <p>Заказ #${order.id} - ${order.date} - ${order.total} BYN</p>
+                    <p>Пользователь: ${user ? `${user.firstName} ${user.lastName}` : 'Неизвестно'}</p>
+                    <p>Доставщик: ${dp ? dp.name : 'Не назначен'}</p>
+                `;
+                deliveredList.appendChild(orderElement);
+            });
+
+            // Cancelled tab
+            const cancelledList = document.getElementById('cancelled-list');
+            cancelledList.innerHTML = '';
+            const cancelledOrders = orders.filter(order => order.status === 'cancelled');
+            cancelledOrders.forEach(order => {
+                const user = users.find(u => u.id === order.userId);
+                const dp = deliveryPersons.find(d => d.id === order.deliveryPersonId);
+                const orderElement = document.createElement('div');
+                orderElement.className = 'order-item';
+                orderElement.innerHTML = `
+                    <p>Заказ #${order.id} - ${order.date} - ${order.total} BYN</p>
+                    <p>Пользователь: ${user ? `${user.firstName} ${user.lastName}` : 'Неизвестно'}</p>
+                    <p>Доставщик: ${dp ? dp.name : 'Не назначен'}</p>
+                `;
+                cancelledList.appendChild(orderElement);
+            });
+        }
+
+        // Initialize
+        updateOrdersByStatus();
+    </script>
+    <script src="/js/index.js"></script>
+</body>
+
+</html>

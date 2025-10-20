@@ -1,0 +1,380 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+.add-to-cart:hover,
+.btn:hover,
+.stt:hover {
+    background-color: #964323 !important;
+    color: #f3c29b !important;
+    border: transparent;
+    scale: 1;
+}
+
+.add-to-cart-content {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.exit a {
+    margin-left: 3rem;
+}
+
+.add-to-cart,
+.btn {
+    background: #f3c29b !important;
+    border: transparent !important;
+    color: black !important;
+    padding: 8px 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    font-weight: 700 !important;
+}
+
+.add-to-cart:active,
+.btn:active {
+    scale: 0.95;
+}
+
+button.remove-item,
+button.remove-address,
+button.remove-order,
+button.complete-btn,
+button.remove-product,
+button.edit-order,
+button.edit-product,
+button.repeat-order {
+    width: 50px;
+    height: 50px;
+    background: transparent;
+    color: black;
+    font-size: 2.2rem;
+    border: transparent;
+    cursor: pointer;
+}
+
+button.remove-item:hover,
+button.remove-address:hover,
+button.complete-btn:hover,
+button.remove-order:hover,
+button.remove-product:hover,
+button.edit-order:hover,
+button.edit-product:hover,
+button.repeat-order:hover {
+    scale: 1;
+    color: #964323;
+}
+
+button.remove-order,
+button.edit-order,
+button.remove-product,
+button.edit-product,
+button.remove-address,
+button.repeat-order {
+    font-size: 1.4rem;
+}
+
+button.remove-order,
+button.complete-btn,
+button.remove-product {
+    font-size: 1.8rem;
+}
+
+h3 {
+    margin-top: 10px;
+}
+
+input,
+select {
+    padding: 10px;
+    border: 1px solid #f3c29b;
+    border-radius: 10px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.95rem;
+    width: 25%;
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: 5px;
+}
+
+select {
+    width: auto;
+}
+
+input:hover,
+select:hover {
+    border: 1px solid #964323;
+}
+
+.ri-user-line {
+    border-radius: 50%;
+    padding: 10px;
+    font-size: 1.6rem;
+}
+
+.modal {
+    max-width: 500px;
+}
+
+.FIO,
+.other-info {
+    display: flex;
+    flex-direction: column;
+}
+
+button#save-profile,
+button#save-user,
+button#add-address,
+button#add-user-address,
+button#apply-filters,
+button#add-product {
+    width: 50%;
+    display: block;
+    margin: 5px auto 30px;
+}
+
+.profile__content input {
+    width: 100%;
+}
+
+.tab__container {
+    min-height: 480px;
+    max-height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#admin .tab__container {
+    min-height: 960px;
+    max-height: 960px;
+}
+
+.tab__buttons {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.tab__button {
+    padding: 10px 20px;
+    cursor: pointer;
+    background: #9644236d;
+    border: none;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.tab__button.active {
+    background: #964323;
+    color: white;
+}
+
+.tab__button:hover {
+    background: #9644239e;
+    color: white;
+}
+
+.tab__content {
+    display: none;
+}
+
+.tab__content.active {
+    display: block;
+}
+
+.stt {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    padding: 20px 20px;
+    border-radius: 10px;
+    background: #f3c29b;
+    box-shadow: 0 0.25rem 0.5rem 0 gray;
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+div#info,
+div#addresses {
+    width: 45%;
+}
+
+div#history,
+div#orders,
+div#current {
+    width: 100%;
+}
+
+div#processing,
+div#assigned,
+div#delivered,
+div#cancelled {
+    width: 80%;
+}
+
+.header__content {
+    width: 47%;
+}
+
+#header__content {
+    width: 75%;
+}
+
+#header__content__delivery,
+#header__content__logistics {
+    width: 60%;
+}
+
+#address-list,
+#order-history,
+#user-address-list,
+#order-list,
+#current-list,
+#processing-list,
+#cancelled-list,
+#delivered-list,
+#assigned-list,
+#product-list {
+    margin-top: 20px;
+    overflow-y: auto;
+    height: 429.5px;
+}
+
+#address-list {
+    height: 310px;
+}
+
+#user-address-list {
+    height: 206px;
+}
+
+#order-list {
+    height: 572.5px;
+}
+
+#product-list {
+    height: 501px;
+}
+
+#current-list {
+    height: 396px;
+}
+
+.order-item,
+.product-item {
+    display: grid;
+    grid-template-columns: auto 30% 165px;
+    grid-gap: 15px;
+    align-items: center;
+    border: 1px solid gray;
+    padding: 10px;
+    transition: background 0.3s;
+    border-radius: 7px;
+}
+
+#order-list .order-item {
+    grid-template-columns: auto 30% 20% 165px;
+}
+
+.order-item:hover,
+.product-item:hover {
+    background: #9644233b;
+}
+
+.address-item {
+    border: 1px solid gray;
+    padding: 0 10px;
+    border-radius: 7px;
+}
+
+#order-list::-webkit-scrollbar,
+#current-list::-webkit-scrollbar,
+#user-address-list::-webkit-scrollbar,
+#address-list::-webkit-scrollbar,
+#order-history::-webkit-scrollbar {
+    width: 10px;
+}
+
+#order-list::-webkit-scrollbar-track,
+#current-list::-webkit-scrollbar-track,
+#user-address-list::-webkit-scrollbar-track,
+#address-list::-webkit-scrollbar-track,
+#order-history::-webkit-scrollbar-track {
+    background: #f3c29b;
+    border-radius: 10px;
+}
+
+#order-list::-webkit-scrollbar-thumb,
+#current-list::-webkit-scrollbar-thumb,
+#user-address-list::-webkit-scrollbar-thumb,
+#address-list::-webkit-scrollbar-thumb,
+#order-history::-webkit-scrollbar-thumb {
+    background: #964323;
+    border-radius: 10px;
+}
+
+#order-listt::-webkit-scrollbar-thumb:hover,
+#current-listt::-webkit-scrollbar-thumb:hover,
+#user-address-list::-webkit-scrollbar-thumb:hover,
+#address-list::-webkit-scrollbar-thumb:hover,
+#order-history::-webkit-scrollbar-thumb:hover {
+    background: #7a351c;
+}
+
+label {
+    margin: 0 10px;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 400;
+}
+
+#admin h3 {
+    margin: 30px 0 10px;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.order-filter {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.buttons {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.filters {
+    display: flex;
+    flex-direction: column;
+}
+
+.filters select {
+    width: 100%;
+}
+
+.date {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+}
+
+.date input {
+    width: auto;
+    flex: 1;
+}
+.popular__card__content h4 {
+    height: 50px;
+}
+
+.popular__card:nth-child(n+4) img {
+    max-width: 100%;
+    height: 445px;
+    object-fit: cover;
+}
+.popular__card:nth-child(n+4):hover::before {
+    height: 60%;
+}
