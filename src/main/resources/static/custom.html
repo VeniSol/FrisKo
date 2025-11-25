@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <link rel="stylesheet" th:href="@{/css/styles.css}" />
+    <link rel="stylesheet" th:href="@{/css/other.css}" /> 
+    <link rel="stylesheet" th:href="@{/css/custom.css}" /> -->
+    <link rel="stylesheet" href="/css/other.css">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/custom.css">
+    <link rel="shortcut icon" th:href="@{/img/fav.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{https://unicons.iconscout.com/release/v4.0.0/css/line.css}">
+    <link th:href="@{https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css}" rel="stylesheet" />
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <title>FrisKo - Индивидуальный заказ</title>
+    <script src="/js/toast.js"></script>
+
+
+</head>
+
+<body>
+    <nav>
+        <div class="nav__header">
+            <div class="nav__logo">
+                <a href="/purchase" class="logo">Fris<span>Ko</span></a>
+            </div>
+            <div class="nav__menu__btn" id="menu-btn">
+                <i class="ri-menu-3-line"></i>
+            </div>
+        </div>
+        <ul class="nav__links" id="nav-links">
+            <li><a href="/profile">Профиль</a></li>
+            <li class="exit"><a href="/logout">Выход</a></li>
+        </ul>
+    </nav>
+    <header id="home" class="home">
+        <div class="header__content" id="header__content__custom">
+            <h1>Создайте свой <span>индивидуальный заказ</span></h1>
+            <p class="section__description">
+                Опишите желаемый продукт (мороженое, йогурт или сырки), и наш ИИ проверит возможность изготовления, рассчитает стоимость и сгенерирует изображение!
+            </p>
+        </div>
+    </header>
+    <section id="form">
+        <div class="form-card">
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="productType">Тип продукта</label>
+                    <select id="productType">
+                        <option value="ice-cream">Мороженое</option>
+                        <option value="yogurt">Йогурт</option>
+                        <option value="cheese">Сырки</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">Описание заказа</label>
+                    <textarea id="description" placeholder="Например: с малиной и кусочками шоколада в вафельном рожке с глазурью" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-magic"></i> Создать заказ
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <div id="loader" style="display: none;">
+        <div class="spinner"></div>
+        <p style="font-size: 1.2em; color: #333;max-width: 50%;line-height: 1.3;">ИИ проверяет возможность изготовления, рассчитывает стоимость и генерирует изображение...</p>
+    </div>
+
+    <section id="result" class="result-card" style="display: none; margin: 60px auto; max-width: 900px;">
+        <div style="text-align:center; margin-bottom: 40px;">
+            <h2 id="productTitle" style="font-size: 2.2em;  margin-bottom: 10px; opacity: 0;">
+                Ваше творение получило имя…
+            </h2>
+        </div>
+
+        <div class="result-grid">
+            <div class="content">
+                <div class="text">
+                    <h4>Проверка ИИ</h4>
+                    <p id="aiCheck"></p>
+                    <h4>Стоимость</h4>
+                    <p id="cost" class="cost"></p>
+                </div>
+                <div class="buttons" style="margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap;">
+                    <button class="btn btn-accent" onclick="placeOrder()">Оформить заказ</button>
+                    <button class="btn btn-accent" onclick="newOrder()">Новый заказ</button>
+                </div>
+            </div>
+            <div class="img">
+                <img id="generatedImage" src="" alt="Ваш заказ" class="result-image" style="border-radius: 16px; box-shadow: 0 15px 35px rgba(0,0,0,0.2);">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="section__container footer__container">
+            <div class="footer__col">
+                <a href="/profile" class="logo">Fris<span>Ko</span></a>
+            </div>
+            <div class="footer__col">
+                <ul class="footer__links">
+                    <li><a href="/profile">Профиль</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <ul class="socials">
+                    <li><a href="#"><i class="ri-facebook-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-instagram-line"></i></a></li>
+                    <li><a href="#"><i class="ri-telegram-fill"></i></a></li>
+                    <li><a href="#"><i class="ri-phone-fill"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer__bar">
+            © 2025 ОАО «FrisKo». Все права защищены.
+        </div>
+    </footer>
+    <div id="stt" class="stt">
+        <p href="#" id="cart-btn" class="cart-btn">
+            <i class="ri-shopping-cart-2-line"></i>
+            <span id="cart-count">0</span>
+        </p>
+    </div>
+    <script th:src="@{/js/scroll.js}"></script>
+    <script>
+        const productTypes = {
+            "ice-cream": 5.4,
+            "yogurt": 3.1,
+            "cheese": 4.2
+        };
+        const images = [
+            "https://picsum.photos/600/400?random=10",
+            "https://picsum.photos/600/400?random=11",
+            "https://picsum.photos/600/400?random=12",
+            "https://picsum.photos/600/400?random=13",
+            "https://picsum.photos/600/400?random=14",
+            "https://picsum.photos/600/400?random=15"
+        ];
+
+        const responses = [{
+            feasible: true,
+            msg: "Заказ полностью возможен! Мы всё умеем",
+            multiplier: 1
+        }, {
+            feasible: true,
+            msg: "Возможен с небольшой доплатой за редкие ингредиенты (+30%)",
+            multiplier: 1.3
+        }, {
+            feasible: true,
+            msg: "Готово! Это будет наш новый хит",
+            multiplier: 1.1
+        }, {
+            feasible: false,
+            msg: "К сожалению, такой состав пока невозможно реализовать технически",
+            multiplier: 0
+        }];
+
+        function typeText(element, text, callback) {
+            element.innerHTML = "";
+            element.classList.add("typing");
+            let i = 0;
+            const timer = setInterval(() => {
+                element.innerHTML += text.charAt(i);
+                i++;
+                if (i > text.length) {
+                    clearInterval(timer);
+                    element.classList.remove("typing");
+                    element.innerHTML = text;
+                    if (callback) callback();
+                }
+            }, 40);
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const desc = document.getElementById('description').value.trim();
+
+            document.getElementById('loader').style.display = 'flex';
+            document.getElementById('result').style.display = 'none';
+
+            setTimeout(() => {
+                const type = document.getElementById('productType').value;
+                const desc = document.getElementById('description').value.trim();
+                const result = responses[Math.floor(Math.random() * responses.length)];
+                const basePrice = productTypes[type];
+                const price = result.feasible ? Math.round(basePrice * result.multiplier) : 0;
+
+                const productNames = {
+                    "ice-cream": ["Ледяной шедевр", "Морозный взрыв", "Холодное искушение", "Снежный восторг", "Арктический соблазн"],
+                    "yogurt": ["Йогуртовый сон", "Нежный йогурт", "Йогурт мечты", "Лёгкий десерт", "Йогуртовая сказка"],
+                    "cheese": ["Сырный шедевр", "Сырки по-нашему", "Сырное удовольствие", "Сырки с душой", "Сырная магия"]
+                };
+
+                const adjectives = ["Малиновый", "Шоколадный", "Ванильный", "Клубничный", "Ореховый", "Карамельный", "Лавандовый", "Мятный", "Тирамису", "Манговый", "Черничный", "Фисташковый"];
+                const styles = ["в шоколадном рожке", "с хрустящей крошкой", "с кусочками фруктов", "в вафельном стаканчике", "с карамельной глазурью", "на палочке", "в глазури", "с орехами", "двойной вкус", "с прослойкой"];
+
+                let title = "";
+                if (desc.length > 10) {
+                    const adj = adjectives.find(a => desc.toLowerCase().includes(a.toLowerCase().slice(0, 5))) || adjectives[Math.floor(Math.random() * adjectives.length)];
+                    const style = styles.find(s => desc.toLowerCase().includes(s.slice(0, 6))) || styles[Math.floor(Math.random() * styles.length)];
+                    title = `${adj} ${productNames[type][Math.floor(Math.random() * productNames[type].length)]} ${style}`;
+                } else {
+                    title = `${productNames[type][Math.floor(Math.random() * productNames[type].length)]}`;
+                }
+
+                document.getElementById('loader').style.display = 'none';
+
+                const titleEl = document.getElementById('productTitle');
+                titleEl.textContent = title;
+
+                setTimeout(() => {
+                    titleEl.style.opacity = '1';
+                    titleEl.style.transition = 'opacity 1s ease';
+                }, 300);
+
+
+                typeText(document.getElementById('aiCheck'), result.msg, () => {
+                    document.getElementById('cost').textContent = result.feasible ? `${price} BYN` : 'Недоступно';
+                });
+
+                document.getElementById('generatedImage').src = images[Math.floor(Math.random() * images.length)];
+
+                const resultSection = document.getElementById('result');
+                resultSection.style.display = 'block';
+                setTimeout(() => resultSection.classList.add('show'), 50);
+                resultSection.scrollIntoView({
+                    behavior: 'smooth'
+                });
+
+            }, 2500 + Math.random() * 4000);
+
+        });
+
+        function newOrder() {
+            document.getElementById('orderForm').reset();
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('result').classList.remove('show');
+        }
+
+        function placeOrder() {
+            showToast('Заказ оформлен!', 'success');
+        }
+
+        window.addEventListener('load', () => {
+            document.getElementById('description').focus();
+        });
+    </script>
+
+</body>
+
+</html>

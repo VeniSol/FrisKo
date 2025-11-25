@@ -1,6 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
 :root {
     --primary-color: #f3c29b;
     --primary-color-light: #fcede0;
@@ -56,7 +57,7 @@
 
 .btn:hover {
     scale: 105%;
-    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .btn:active {
@@ -466,7 +467,7 @@ footer {
     padding: 3rem 2rem 2rem;
 }
 
-#home>* {
+#home > * {
     z-index: 1;
 }
 
@@ -583,19 +584,21 @@ footer {
     display: block;
 }
 
-@media (width>540px) {
+@media (width > 540px) {
     .popular__grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
     .discover__card img {
         height: 300px;
     }
+
     .subscribe__content form {
         flex-direction: row;
     }
 }
 
-@media (width>768px) {
+@media (width > 768px) {
     nav {
         top: 0;
         right: 0;
@@ -607,23 +610,28 @@ footer {
         padding: 30px 8%;
         transition: ease 0.4s;
     }
+
     .nav__header {
         flex: 1;
         padding: 0;
         background-color: transparent;
     }
+
     .nav__logo .logo {
         font-size: 2rem;
         color: white;
     }
+
     .nav__logo .logo span {
         color: var(--primary-color);
         display: inline-block;
         transition: transform 0.3s ease, color 0.3s ease;
     }
+
     .nav__menu__btn {
         display: none;
     }
+
     .nav__links {
         position: static;
         width: fit-content;
@@ -633,12 +641,15 @@ footer {
         transform: none !important;
         font-size: 1.25rem;
     }
+
     .nav__links a {
         color: white;
     }
+
     .nav__links a:hover {
         color: var(--primary-color);
     }
+
     .nav__btns {
         flex: 1;
         display: flex;
@@ -646,61 +657,75 @@ footer {
         justify-content: flex-end;
         gap: 1rem;
     }
+
     .nav__btns .btn {
         padding: 0.5rem;
         font-size: 1.5rem;
         color: var(--text-dark);
         background-color: transparent;
     }
+
     .nav__btns .btn:hover {
         color: var(--primary-color);
     }
+
     header {
         padding-top: 0;
         grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--max-width) / 2)) minmax( 0, calc(var(--max-width) / 2)) minmax(0, 1fr);
         align-items: center;
     }
+
     .header__content {
         grid-area: 1/2/2/3;
         width: 40%;
         margin-right: 5rem;
         margin-top: 7rem;
     }
+
     .header__content :is(h1,
     .section__description,
     .header__btn) {
         text-align: left;
     }
+
     .header__content .socials {
         justify-content: flex-start;
     }
+
     .popular__grid {
         grid-template-columns: repeat(3, 1fr);
     }
+
     .discover__container :is(.section__header,
     .section__description) {
         text-align: left;
     }
+
     .discover__card {
         grid-template-columns: repeat(2, 1fr);
         align-items: center;
     }
+
     .discover__card img {
         height: 350px;
     }
+
     .discover__card:nth-child(2) .discover__card__content,
     .discover__card:nth-child(4) .discover__card__content {
         order: -1;
     }
+
     .discover__card__content :is(h4,
     .section__description,
     h3,
     .discover__card__btn) {
         text-align: left;
     }
+
     .banner {
         align-items: center;
     }
+
     .banner__content {
         display: flex;
         padding-block: 5rem;
@@ -709,35 +734,41 @@ footer {
         align-items: center;
         padding-bottom: 0;
     }
+
     .banner__content :is(.section__header,
     .section__description) {
         text-align: center;
         width: 50%;
     }
+
     .footer__container {
         flex-direction: row;
         align-items: center;
     }
+
     .footer__col:nth-child(1),
     .footer__col:nth-child(3) {
         flex: 1;
         text-align: left;
     }
+
     .footer__links {
         flex-direction: row;
         justify-content: center;
         gap: 2rem;
         flex-wrap: wrap;
     }
+
     .footer__col .socials {
         justify-content: flex-end;
     }
 }
 
-@media (width>1024px) {
+@media (width > 1024px) {
     .popular__grid {
         gap: 2rem;
     }
+
     .discover__card {
         gap: 4rem;
     }

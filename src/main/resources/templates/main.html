@@ -1,233 +1,239 @@
 <!DOCTYPE html>
 <html lang="ru" xmlns:th="http://www.thymeleaf.org">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/styles.css" />
-    <link rel="shortcut icon" href="/img/fav.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
-    <script th:src="@{https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js}"></script>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link th:href="@{https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css}" rel="stylesheet"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+    <link rel="shortcut icon" th:href="@{/img/fav.png}" type="image/x-icon">
+    <link rel="stylesheet" th:href="@{https://unicons.iconscout.com/release/v4.0.0/css/line.css}">
+    <script src="https://unpkg.com/scrollreveal"></script>
     <title>FrisKo</title>
 </head>
 
 <body>
 
-    <nav>
-        <div class="nav__header">
-            <div class="nav__logo">
-                <a href="#" class="logo">Fris<span>Ko</span></a>
-            </div>
-            <div class="nav__menu__btn" id="menu-btn">
-                <i class="ri-menu-3-line"></i>
-            </div>
+<nav>
+    <div class="nav__header">
+        <div class="nav__logo">
+            <a href="#" class="logo">Fris<span>Ko</span></a>
         </div>
-        <ul class="nav__links" id="nav-links">
-            <li><a href="#home">Главная</a></li>
-            <li><a href="#categories">Продукция</a></li>
-            <li><a href="#contact">Контакты</a></li>
-        </ul>
-    </nav>
+        <div class="nav__menu__btn" id="menu-btn">
+            <i class="ri-menu-3-line"></i>
+        </div>
+    </div>
+    <ul class="nav__links" id="nav-links">
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#categories">Продукция</a></li>
+        <li><a href="#contact">Контакты</a></li>
+    </ul>
+</nav>
 
-    <header id="home" class="home">
-        <div class="header__content ">
-            <h1>Добро пожаловать в мир <span>молочных вкусностей</span></h1>
-            <p class="section__description ">
-                Откройте для себя вкус детства — натуральное мороженое, йогурты и нежные сырки от FrisKo! Мы создаём продукцию из свежего молока с заботой о качестве.
-            </p>
-            <div class="header__btn ">
-                <button class="btn btn-secondary" id="form-open">Купить сейчас</button>
-            </div>
-        </div>
-        <div class="modal-overlay">
-            <div class="modal">
-                <button class="close-modal">&times;</button>
-                <div class="form-container">
-                    <!-- Авторизация -->
-                    <div class="form auth-form active">
-                        <h2>Вход</h2>
-                        <p style="color:red;text-align: center" id="err">
-
-                        <form method="post" action="/log" th:object="${login_form}">
-                            <div class="form-group">
-                                <input type="text" id="auth-username" placeholder="Логин" required th:field="*{login}">
-                            </div>
-                            <div class="form-group">
-                                <input type="password" id="auth-password" placeholder="Пароль" required th:field="*{password}">
-                            </div>
-                            <button type="submit" class="btn btn-primary">Войти</button>
-                            <p>Нет аккаунта? <a href="#" class="switch-to-register">Зарегистрируйтесь</a></p>
-                        </form>
-                    </div>
-                    <!-- Регистрация -->
-                    <div class="form register-form">
-                        <h2>Регистрация</h2>
-                        <p style="color:red;text-align: center;margin-bottom:20px " id="err2"></p>
-                        <form method="post" action="/reg" th:object="${user}">
-                            <div class="form-group">
-                                <input type="text" id="register-name" placeholder="Введите ваше имя" required th:field="*{name}">
-                            </div>
-                            <div class="form-group">
-                                <input type="text" id="register-username" placeholder="Придумайте логин" required th:field="*{login}">
-                            </div>
-                            <div class="form-group">
-                                <input type="password" id="register-password" placeholder="Придумайте пароль" required th:field="*{password}">
-                            </div>
-                            <div class="form-group">
-                                <input type="password" id="register-password-repeat" placeholder="Повторите пароль">
-                            </div>
-                            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
-                            <p>Уже есть аккаунт? <a href="#" class="switch-to-login">Войти</a></p>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-    <script src="/js/scripts.js"></script>
-    <section class="section__container popular__container " id="menu">
-        <h2 class="section__header ">Популярная продукция</h2>
-        <div class="popular__grid ">
-            <div class="popular__card ">
-                <img src="/img/popular-1.png " alt="popular " />
-                <div class="popular__card__content ">
-                    <h4>Мороженое Черничный Танго</h4>
-                    <h3>4,50 BYN</h3>
-                </div>
-            </div>
-            <div class="popular__card ">
-                <img src="/img/popular-2.png " alt="popular " />
-                <div class="popular__card__content ">
-                    <h4>Шоколадный Фадж Де Люкс</h4>
-                    <h3>5,00 BYN</h3>
-                </div>
-            </div>
-            <div class="popular__card ">
-                <img src="/img/popular-3.png " alt="popular " />
-                <div class="popular__card__content ">
-                    <h4>Сливочный клубничный вихрь</h4>
-                    <h3>4,80 BYN</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section__container discover__container " id="categories">
-        <h2 class="section__header ">Хиты продаж</h2>
+<header id="home" class="home">
+    <div class="header__content ">
+        <h1>Добро пожаловать в мир <span>молочных вкусностей</span></h1>
         <p class="section__description ">
-            Наши самые любимые лакомства! Нежные, насыщенные вкусом и приготовленные из натурального молока.
+            Откройте для себя вкус детства — натуральное мороженое, йогурты и нежные сырки от FrisKo! Мы создаём
+            продукцию из свежего молока с заботой о качестве.
         </p>
-        <div class="discover__grid ">
-            <div class="discover__card ">
-                <img src="/img/discover-1.jpg " alt="discover " />
-                <div class="discover__card__content ">
-                    <h4>Тройной шоколадный хруст</h4>
-                    <p class="section__description ">
-                        Для настоящих сладкоежек! Богатый вкус какао, нежное мороженое и шоколадный топпинг создают идеальное сочетание.
-                    </p>
-                    <h3>6,50 BYN <span><s>8,00 BYN</s></span></h3>
+        <div class="header__btn ">
+            <button class="btn btn-secondary" id="form-open">Купить сейчас</button>
+        </div>
+    </div>
+    <div class="modal-overlay">
+        <div class="modal">
+            <button class="close-modal">&times;</button>
+            <div class="form-container">
+                <!-- Авторизация -->
+                <div class="form auth-form active">
+                    <h2>Вход</h2>
+                    <p style="color:red;text-align: center" id="err">
+
+                    <form method="post" action="/log" th:object="${login_form}">
+                        <div class="form-group">
+                            <input type="text" id="auth-username" placeholder="Логин" required th:field="*{login}">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="auth-password" placeholder="Пароль" required
+                                   th:field="*{password}">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Войти</button>
+                        <p>Нет аккаунта? <a href="#" class="switch-to-register">Зарегистрируйтесь</a></p>
+                    </form>
                 </div>
-            </div>
-            <div class="discover__card ">
-                <img src="/img/discover-2.jpg " alt="discover " />
-                <div class="discover__card__content ">
-                    <h4>Творожный сырок с клубникой</h4>
-                    <p class="section__description ">
-                        Воздушная творожная масса с клубничной начинкой — вкусное и полезное лакомство на каждый день.
-                    </p>
-                    <h3>1,80 BYN <span><s>2,50 BYN</s></span></h3>
-                </div>
-            </div>
-            <div class="discover__card ">
-                <img src="/img/discover-3.jpg " alt="discover " />
-                <div class="discover__card__content ">
-                    <h4>Мороженое с печеньем</h4>
-                    <p class="section__description ">
-                        Сливочное мороженое с кусочками печенья — классика, которую любят и дети, и взрослые.
-                    </p>
-                    <h3>6,80 BYN <span><s>9,00 BYN</s></span></h3>
-                </div>
-            </div>
-            <div class="discover__card ">
-                <img src="/img/discover-4.jpg " alt="yogurt " />
-                <div class="discover__card__content ">
-                    <h4>Йогурт «Натуральный» 2,5 %</h4>
-                    <p class="section__description ">
-                        Нежный йогурт без добавок, приготовленный из свежего молока — отличный выбор на завтрак.
-                    </p>
-                    <h3>1,70 BYN <span><s>2,10 BYN</s></span></h3>
+                <!-- Регистрация -->
+                <div class="form register-form">
+                    <h2>Регистрация</h2>
+                    <p style="color:red;text-align: center;margin-bottom:20px " id="err2"></p>
+                    <form method="post" action="/reg" th:object="${user}">
+                        <div class="form-group">
+                            <input type="text" id="register-name" placeholder="Введите ваше имя" required
+                                   th:field="*{name}">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="register-username" placeholder="Придумайте логин" required
+                                   th:field="*{login}">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="register-password" placeholder="Придумайте пароль" required
+                                   th:field="*{password}">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="register-password-repeat" placeholder="Повторите пароль">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                        <p>Уже есть аккаунт? <a href="#" class="switch-to-login">Войти</a></p>
+                    </form>
                 </div>
             </div>
         </div>
-    </section>
-
-    <section class="banner">
-        <div class="banner__content ">
-            <h2 class="section__header ">
-                Натуральная молочная продукция по честной цене
-            </h2>
-            <p class="section__description ">
-                Побалуйте себя вкуснейшим мороженым, йогуртами и творожными сырками от FrisKo — натуральные ингредиенты, нежная текстура и доступная цена.
-            </p>
-            <div class="banner__flex ">
-                <div class="banner__card ">
-                    <img src="/img/banner-1.png " alt="banner " />
-                    <h4>Натуральное молоко</h4>
-                </div>
-                <div class="banner__card ">
-                    <img src="/img/banner-2.png " alt="banner " />
-                    <h4>Свежая упаковка</h4>
-                </div>
-                <div class="banner__card ">
-                    <img src="/img/banner-3.png " alt="banner " />
-                    <h4>Быстрая доставка</h4>
-                </div>
+    </div>
+</header>
+<script src="/js/auth.js"></script>
+<section class="section__container popular__container " id="menu">
+    <h2 class="section__header ">Популярная продукция</h2>
+    <div class="popular__grid ">
+        <div class="popular__card ">
+            <img src="/img/popular-1.png " alt="popular "/>
+            <div class="popular__card__content ">
+                <h4>Мороженое Черничный Танго</h4>
+                <h3>4,50 BYN</h3>
             </div>
         </div>
-    </section>
-
-    <section class="section__container subscribe__container " id="contact">
-        <div class="subscribe__content ">
-            <h2 class="section__header ">Подпишитесь на скидки</h2>
-            <p class="section__description ">
-                Получайте первыми новости о новых вкусах, акциях и скидках на нашу продукцию.
-            </p>
-            <form action="/ ">
-                <input type="text " placeholder="Введите ваш email " />
-            </form>
-        </div>
-    </section>
-
-    <footer>
-        <div class="section__container footer__container ">
-            <div class="footer__col ">
-                <a href="# " class="logo ">Fris<span>Ko</span></a>
-            </div>
-            <div class="footer__col ">
-                <ul class="footer__links ">
-                    <li><a href="#home ">Главная</a></li>
-                    <li><a href="#menu ">Продукция</a></li>
-                    <li><a href="#contact ">Контакты</a></li>
-                </ul>
-            </div>
-            <div class="footer__col ">
-                <ul class="socials ">
-                    <li><a href="# "><i class="ri-facebook-fill "></i></a></li>
-                    <li><a href="# "><i class="ri-instagram-line "></i></a></li>
-                    <li><a href="# "><i class="ri-telegram-fill "></i></a></li>
-                    <li><a href="# "><i class="ri-phone-fill "></i></a></li>
-                </ul>
+        <div class="popular__card ">
+            <img src="/img/popular-2.png " alt="popular "/>
+            <div class="popular__card__content ">
+                <h4>Шоколадный Фадж Де Люкс</h4>
+                <h3>5,00 BYN</h3>
             </div>
         </div>
-        <div class="footer__bar ">
-            © 2025 ОАО «FrisKo». Все права защищены.
+        <div class="popular__card ">
+            <img src="/img/popular-3.png " alt="popular "/>
+            <div class="popular__card__content ">
+                <h4>Сливочный клубничный вихрь</h4>
+                <h3>4,80 BYN</h3>
+            </div>
         </div>
-    </footer>
+    </div>
+</section>
+
+<section class="section__container discover__container " id="categories">
+    <h2 class="section__header ">Хиты продаж</h2>
+    <p class="section__description ">
+        Наши самые любимые лакомства! Нежные, насыщенные вкусом и приготовленные из натурального молока.
+    </p>
+    <div class="discover__grid ">
+        <div class="discover__card ">
+            <img src="/img/discover-1.jpg " alt="discover "/>
+            <div class="discover__card__content ">
+                <h4>Тройной шоколадный хруст</h4>
+                <p class="section__description ">
+                    Для настоящих сладкоежек! Богатый вкус какао, нежное мороженое и шоколадный топпинг создают
+                    идеальное сочетание.
+                </p>
+                <h3>6,50 BYN <span><s>8,00 BYN</s></span></h3>
+            </div>
+        </div>
+        <div class="discover__card ">
+            <img src="/img/discover-2.jpg " alt="discover "/>
+            <div class="discover__card__content ">
+                <h4>Творожный сырок с клубникой</h4>
+                <p class="section__description ">
+                    Воздушная творожная масса с клубничной начинкой — вкусное и полезное лакомство на каждый день.
+                </p>
+                <h3>1,80 BYN <span><s>2,50 BYN</s></span></h3>
+            </div>
+        </div>
+        <div class="discover__card ">
+            <img src="/img/discover-3.jpg " alt="discover "/>
+            <div class="discover__card__content ">
+                <h4>Мороженое с печеньем</h4>
+                <p class="section__description ">
+                    Сливочное мороженое с кусочками печенья — классика, которую любят и дети, и взрослые.
+                </p>
+                <h3>6,80 BYN <span><s>9,00 BYN</s></span></h3>
+            </div>
+        </div>
+        <div class="discover__card ">
+            <img src="/img/discover-4.jpg " alt="yogurt "/>
+            <div class="discover__card__content ">
+                <h4>Йогурт «Натуральный» 2,5 %</h4>
+                <p class="section__description ">
+                    Нежный йогурт без добавок, приготовленный из свежего молока — отличный выбор на завтрак.
+                </p>
+                <h3>1,70 BYN <span><s>2,10 BYN</s></span></h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="banner">
+    <div class="banner__content ">
+        <h2 class="section__header ">
+            Натуральная молочная продукция по честной цене
+        </h2>
+        <p class="section__description ">
+            Побалуйте себя вкуснейшим мороженым, йогуртами и творожными сырками от FrisKo — натуральные ингредиенты,
+            нежная текстура и доступная цена.
+        </p>
+        <div class="banner__flex ">
+            <div class="banner__card ">
+                <img src="/img/banner-1.png " alt="banner "/>
+                <h4>Натуральное молоко</h4>
+            </div>
+            <div class="banner__card ">
+                <img src="/img/banner-2.png " alt="banner "/>
+                <h4>Свежая упаковка</h4>
+            </div>
+            <div class="banner__card ">
+                <img src="/img/banner-3.png " alt="banner "/>
+                <h4>Быстрая доставка</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section__container subscribe__container " id="contact">
+    <div class="subscribe__content ">
+        <h2 class="section__header ">Подпишитесь на скидки</h2>
+        <p class="section__description ">
+            Получайте первыми новости о новых вкусах, акциях и скидках на нашу продукцию.
+        </p>
+        <form action="/ ">
+            <input type="text " placeholder="Введите ваш email "/>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="section__container footer__container ">
+        <div class="footer__col ">
+            <a href="# " class="logo ">Fris<span>Ko</span></a>
+        </div>
+        <div class="footer__col ">
+            <ul class="footer__links ">
+                <li><a href="#home ">Главная</a></li>
+                <li><a href="#menu ">Продукция</a></li>
+                <li><a href="#contact ">Контакты</a></li>
+            </ul>
+        </div>
+        <div class="footer__col ">
+            <ul class="socials ">
+                <li><a href="# "><i class="ri-facebook-fill "></i></a></li>
+                <li><a href="# "><i class="ri-instagram-line "></i></a></li>
+                <li><a href="# "><i class="ri-telegram-fill "></i></a></li>
+                <li><a href="# "><i class="ri-phone-fill "></i></a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer__bar ">
+        © 2025 ОАО «FrisKo». Все права защищены.
+    </div>
+</footer>
 
 
-    <a href='#' class="stt "></a>
-    <script src="/js/main.js?4"></script>
+<script th:src="@{/js/anim.js}"></script>
+<script th:src="@{/js/scroll.js}"></script>
 
 </body>
 

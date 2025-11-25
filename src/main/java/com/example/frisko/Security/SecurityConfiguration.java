@@ -8,8 +8,8 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
@@ -28,13 +28,10 @@ public class SecurityConfiguration {
                 .authorizeHttpRequests(request -> request
 
                         .requestMatchers("/admin/**").hasAuthority(Permission.ADMIN.getPermission())
-                        .requestMatchers("/purchase").hasAuthority(Permission.USER.getPermission())
-                        .requestMatchers("/profile").hasAuthority(Permission.USER.getPermission())
+                        .requestMatchers("/purchase/**").hasAuthority(Permission.USER.getPermission())
+                        .requestMatchers("/profile/**").hasAuthority(Permission.USER.getPermission())
                         .requestMatchers("/delivery/**").hasAuthority(Permission.DELIVERY.getPermission())
-                        .requestMatchers("/purchaseDelete/**").hasAuthority(Permission.USER.getPermission())
-                        .requestMatchers("/saveUserInfo").hasAuthority(Permission.USER.getPermission())
-                        .requestMatchers("/orderHistory").hasAuthority(Permission.USER.getPermission())
-                        .requestMatchers("/logistian").hasAuthority(Permission.LOGISTICIAN.getPermission())
+                        .requestMatchers("/logistian/**").hasAuthority(Permission.LOGISTICIAN.getPermission())
                         .anyRequest().permitAll())
                 .sessionManagement(manager -> manager.sessionCreationPolicy(STATELESS)).
                 logout(logout -> logout

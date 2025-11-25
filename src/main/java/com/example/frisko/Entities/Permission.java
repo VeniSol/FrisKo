@@ -1,4 +1,5 @@
 package com.example.frisko.Entities;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

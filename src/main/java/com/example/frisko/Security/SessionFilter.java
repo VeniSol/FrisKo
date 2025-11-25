@@ -24,20 +24,19 @@ public class SessionFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws IOException {
-            String cookie = getCookie(request);
-            if (cookie != null) {
+        String cookie = getCookie(request);
+        if (cookie != null) {
 
-                User user = userRepository.findByLogin(cookie);
-                if (user ==null) SecurityContextHolder.clearContext();
-                else{
-                    SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
-                            cookie,
-                            null,
-                            user.getRole().getAuthorities()
-                    ));
-                }
+            User user = userRepository.findByLogin(cookie);
+            if (user == null) SecurityContextHolder.clearContext();
+            else {
+                SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
+                        cookie,
+                        null,
+                        user.getRole().getAuthorities()
+                ));
             }
-            else SecurityContextHolder.clearContext();
+        } else SecurityContextHolder.clearContext();
         try {
             filterChain.doFilter(request, response);
         } catch (ServletException | IOException e) {
@@ -48,7 +47,7 @@ public class SessionFilter extends OncePerRequestFilter {
 
     private String getCookie(HttpServletRequest request) {
         Cookie[] cookies = request.getCookies();
-        if (cookies==null)return null;
+        if (cookies == null) return null;
         for (Cookie cookie : cookies) {
             if (cookie.getName().equals("cyxaruk")) return cookie.getValue();
         }

@@ -25,11 +25,13 @@ public class AuthController {
 
 
     @PostMapping("/log")
-    public String login(@ModelAttribute("login_form") LoginForm loginForm, HttpServletResponse response, Model model) {
+    public String login(@ModelAttribute("login_form") LoginForm loginForm, HttpServletResponse response) {
         User user = userRepository.findByLogin(loginForm.getLogin());
         if (user != null) {
             if (user.getPassword().equals(hashEncode.SHA256(loginForm.getPassword()))) {
                 CookieService.setCookie(loginForm.getLogin(), response);
+                if (user.getRole() == Role.DELIVERY) return "redirect:/delivery";
+                if (user.getRole() == Role.LOGISTICIAN) return "redirect:/logistics";
                 return "redirect:/purchase";
             } else {
                 return "redirect:/?error";

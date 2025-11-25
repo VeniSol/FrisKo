@@ -1,15 +1,14 @@
 package com.example.frisko.Entities;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
-import lombok.Getter;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-@Setter
-@Getter
+@Data
 @Entity
 @Table(name = "orders")
 @AllArgsConstructor
@@ -22,7 +21,7 @@ public class Order {
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
-    @OneToMany(mappedBy = "order",fetch = FetchType.EAGER,cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "order", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
     List<CartItem> cartItems;
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
@@ -37,6 +36,7 @@ public class Order {
     private LocalDateTime deliveryDate;
     @Column(name = "order_date_time")
     private LocalDateTime orderDateTime;
+
     public Order(User user, Status status, String address, Double totalSum) {
         this.user = user;
         this.status = status;

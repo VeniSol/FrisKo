@@ -1,16 +1,14 @@
 package com.example.frisko.Entities;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 import lombok.ToString;
 
 import java.util.List;
 
-@Setter
-@Getter
+@Data
 @Entity
-@Table(name="users")
+@Table(name = "users")
 @ToString
 public class User {
     @Id
@@ -28,11 +26,15 @@ public class User {
     private String name;
     @Column(name = "surname")
     private String surname;
+    @Column(name = "patronymic")
+    private String patronymic;
+    @Column(name = "company_name")
+    private String companyName;
     @Column(name = "number")
     private String number;
     @Column(name = "email")
     private String email;
-    @OneToMany(mappedBy = "user",fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "user", fetch = FetchType.EAGER)
     private List<Order> orders;
     @ElementCollection
     @CollectionTable(name = "addresses", joinColumns = @JoinColumn(name = "user_id"))
@@ -47,9 +49,10 @@ public class User {
         this.role = role;
     }
 
-    public User() {}
+    public User() {
+    }
 
-    public void addAddress(String address){
+    public void addAddress(String address) {
         addresses.add(address);
     }
 

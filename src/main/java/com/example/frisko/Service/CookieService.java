@@ -9,7 +9,7 @@ public class CookieService {
         Cookie[] cookies = request.getCookies();
         if (cookies != null) {
             for (Cookie cookie : cookies) {
-                if ("auth".equals(cookie.getName())) {
+                if ("cyxaruk".equals(cookie.getName())) {
                     return cookie.getValue();
                 }
             }

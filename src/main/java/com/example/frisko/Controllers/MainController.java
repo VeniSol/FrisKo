@@ -12,7 +12,7 @@ public class MainController {
     @GetMapping("/")
     public String home(Model model) {
         model.addAttribute("user", new User());
-        model.addAttribute("login_form",new LoginForm());
+        model.addAttribute("login_form", new LoginForm());
         return "main";
     }
 }

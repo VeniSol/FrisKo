@@ -10,6 +10,41 @@ const switchToLogin = document.querySelector('.switch-to-login');
 
 let urlParams = new URLSearchParams(window.location.search);
 
+const registerPassword = document.getElementById('register-password');
+const registerPasswordRepeat = document.getElementById('register-password-repeat');
+const registerFormElement = registerForm.querySelector('form');
+
+function validatePassword() {
+    const password = registerPassword.value;
+    const passwordRepeat = registerPasswordRepeat.value;
+
+    if (password !== passwordRepeat) {
+        registerPasswordRepeat.setCustomValidity('Пароли не совпадают');
+        registerPasswordRepeat.style.borderColor = 'red';
+        return false;
+    } else {
+        registerPasswordRepeat.setCustomValidity('');
+        registerPasswordRepeat.style.borderColor = '';
+        return true;
+    }
+}
+
+registerPassword.addEventListener('input', function () {
+    validatePassword();
+});
+registerPasswordRepeat.addEventListener('input', validatePassword);
+
+registerFormElement.addEventListener('submit', function (e) {
+    if (!validatePassword()) {
+        e.preventDefault();
+
+        // Показываем сообщение об ошибке
+        const errorElement = document.getElementById('err2');
+        if (!validatePassword()) {
+            errorElement.textContent = 'Пароли не совпадают';
+        }
+    }
+});
 // Открыть модальное окно
 authButton.addEventListener('click', () => {
     modalOverlay.style.display = 'flex';

@@ -1,11 +1,9 @@
 package com.example.frisko.Entities;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
-@Setter
-@Getter
+@Data
 @Entity
 @Table(name = "products")
 public class Product {
@@ -17,6 +15,8 @@ public class Product {
     private String nameProd;
     @Column(name = "price_prod")
     private Double priceProd;
+    @Column(name = "quantity_prod")
+    private Double quantityProd;
     @Column(name = "image")
     private String image;
 
